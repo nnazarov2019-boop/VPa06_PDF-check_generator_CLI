@@ -1,0 +1,30 @@
+[
+  {
+    "invoice_id": "INV-101",
+    "customer_name": "ООО \"Альфа\"",
+    "amount": 78900.25,
+    "date": "2025-01-20",
+    "status": "оплачен"
+  },
+  {
+    "invoice_id": "INV-102",
+    "customer_name": "ЗАО \"Бета-Сервис\"",
+    "amount": 34500.00,
+    "date": "2025-02-15",
+    "status": "ожидание"
+  },
+  {
+    "invoice_id": "INV-103",
+    "customer_name": "ИП Сидоров К.М.",
+    "amount": 5600.80,
+    "date": "2025-03-01",
+    "status": "оплачен"
+  },
+  {
+    "invoice_id": "INV-104",
+    "customer_name": "ООО \"Дельта Логистик\"",
+    "amount": 123400.50,
+    "date": "2025-03-28",
+    "status": "просрочен"
+  }
+]

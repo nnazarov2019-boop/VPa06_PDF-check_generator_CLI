@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<style>
+  @page { margin: 20mm; }
+  body { font-family: 'DejaVu Sans', sans-serif; font-size: 12pt; color: #333; }
+  h1 { color: #1a5276; border-bottom: 2px solid #1a5276; padding-bottom: 8px; }
+  .invoice-info { margin: 20px 0; }
+  .invoice-info td { padding: 6px 12px; }
+  .label { font-weight: bold; color: #555; }
+  .value { color: #000; }
+  .status { display: inline-block; padding: 4px 12px; border-radius: 4px; font-weight: bold; }
+  .status.оплачен { background: #d4edda; color: #155724; }
+  .status.ожидание { background: #fff3cd; color: #856404; }
+  .status.просрочен { background: #f8d7da; color: #721c24; }
+  .footer { margin-top: 40px; font-size: 10pt; color: #999; text-align: center; }
+</style>
+</head>
+<body>
+<h1>Счёт на оплату</h1>
+<table class="invoice-info">
+  <tr><td class="label">Номер счёта:</td><td class="value">{{ invoice_id }}</td></tr>
+  <tr><td class="label">Клиент:</td><td class="value">{{ customer_name }}</td></tr>
+  <tr><td class="label">Сумма:</td><td class="value">{{ amount }} ₽</td></tr>
+  <tr><td class="label">Дата:</td><td class="value">{{ date }}</td></tr>
+  <tr><td class="label">Статус:</td><td class="value"><span class="status {{ status }}">{{ status }}</span></td></tr>
+</table>
+<div class="footer">Спасибо за сотрудничество!</div>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<style>
+  @page { margin: 15mm; }
+  body { font-family: 'DejaVu Sans', sans-serif; font-size: 11pt; color: #2c3e50; }
+  .header { text-align: center; margin-bottom: 30px; }
+  .header h1 { color: #2980b9; margin-bottom: 4px; }
+  .header .subtitle { color: #7f8c8d; font-size: 10pt; }
+  .details { width: 100%; border-collapse: collapse; margin: 20px 0; }
+  .details td { padding: 10px 14px; border-bottom: 1px solid #ecf0f1; }
+  .details .lbl { font-weight: bold; color: #555; width: 40%; background: #f9f9f9; }
+  .details .val { color: #000; }
+  .amount-box { text-align: center; margin: 25px 0; padding: 15px; background: #eaf2f8; border-radius: 8px; }
+  .amount-box .big { font-size: 22pt; font-weight: bold; color: #2980b9; }
+  .amount-box .lbl-sm { font-size: 9pt; color: #7f8c8d; }
+  .badge { display: inline-block; padding: 6px 18px; border-radius: 20px; font-weight: bold; font-size: 10pt; }
+  .badge.оплачен { background: #27ae60; color: #fff; }
+  .badge.ожидание { background: #f39c12; color: #fff; }
+  .badge.просрочен { background: #e74c3c; color: #fff; }
+  .footer { margin-top: 50px; text-align: center; font-size: 9pt; color: #bdc3c7; border-top: 1px solid #ecf0f1; padding-top: 12px; }
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>Детализированный счёт</h1>
+  <div class="subtitle">Документ сформирован автоматически</div>
+</div>
+<table class="details">
+  <tr><td class="lbl">Номер счёта (ID):</td><td class="val">{{ invoice_id }}</td></tr>
+  <tr><td class="lbl">Наименование клиента:</td><td class="val">{{ customer_name }}</td></tr>
+  <tr><td class="lbl">Дата выставления:</td><td class="val">{{ date }}</td></tr>
+  <tr><td class="lbl">Текущий статус:</td><td class="val"><span class="badge {{ status }}">{{ status }}</span></td></tr>
+</table>
+<div class="amount-box">
+  <div class="lbl-sm">ИТОГО К ОПЛАТЕ</div>
+  <div class="big">{{ amount }} ₽</div>
+</div>
+<div class="footer">ООО "Генератор Счетов" • 2024–2025 • Все права защищены</div>
+</body>
+</html>
